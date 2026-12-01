@@ -652,13 +652,13 @@ html.anim .music-hint{animation:hintIn .5s ease both}
             <legend>Serez-vous présent(e)&nbsp;?</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="presence" value="oui"><span class="mark" aria-hidden="true"></span><span>Oui, avec joie</span></label>
-              <label class="choice"><input type="radio" name="presence" value="non"><span class="mark" aria-hidden="true"></span><span>Non, je ne pourrai pas venir</span></label>
+              <label class="choice"><input type="radio" name="presence" value="non"><span class="mark" aria-hidden="true"></span><span>Hélas non, mais je serai de tout cœur avec vous</span></label>
             </div>
           </fieldset>
 
 
           <p class="form-error" id="form-error" role="alert"></p>
-          <a class="btn btn-primary" id="rsvp-submit" href="#" target="_blank" rel="noopener noreferrer">Confirmer ma présence</a>
+          <a class="btn btn-primary" id="rsvp-submit" href="#" target="_blank" rel="noopener noreferrer">Envoyer ma réponse</a>
           <p class="form-note" id="form-note">WhatsApp s’ouvrira avec votre message prêt&nbsp;: il vous suffira d’appuyer sur Envoyer.</p>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           <p class="config-note" id="config-note" hidden>L’envoi par WhatsApp n’est pas encore activé&nbsp;: le numéro de confirmation reste à renseigner dans <code>RSVP_WHATSAPP_NUMBER</code> (fichier index.html).</p>
@@ -1873,14 +1873,12 @@ html.anim .music-hint{animation:hintIn .5s ease both}
         'Voici ma réponse à l’invitation au mariage de Joseph Marcel & Chantal (26 décembre 2026) :',
         '',
         `Nom : ${who}`,
-        `Présence : ${pres === 'oui' ? 'Oui, avec joie' : 'Non, je ne pourrai pas venir'}`
+        `Présence : ${pres === 'oui' ? 'Oui, avec joie' : 'Hélas non, mais je serai de tout cœur avec vous'}`
       ];
       return { url: `https://wa.me/${number}?text=${encodeURIComponent(lines.join('\n'))}` };
     };
     const refresh = () => {
       $$('.choice', form).forEach(l => l.classList.toggle('is-checked', $('input', l).checked));
-      const pres = (form.querySelector('input[name="presence"]:checked') || {}).value;
-      submit.textContent = pres === 'non' ? 'Envoyer ma réponse' : 'Confirmer ma présence';
       const r = build();
       submit.setAttribute('href', r.url || '#');
     };
